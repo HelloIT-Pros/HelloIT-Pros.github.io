@@ -97,6 +97,16 @@ nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);padding
 .cred-v{font-family:var(--D);font-size:32px;letter-spacing:.03em;color:var(--navy);line-height:1;}
 .cred-l{font-size:11px;letter-spacing:.1em;color:var(--mut);margin-top:8px;}
 
+/* press feature */
+.press-feature{display:block;margin-top:28px;background:var(--navy);border-radius:12px;padding:30px 32px;color:#fff;box-shadow:0 12px 32px rgba(32,42,68,.22);transition:transform .25s,box-shadow .25s,background .25s;}
+.press-feature:hover{background:var(--navy-dk);transform:translateY(-3px);box-shadow:0 22px 48px rgba(32,42,68,.30);}
+.press-eyebrow{font-size:10px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#9FB0D0;margin-bottom:12px;}
+.press-pub{font-family:var(--P);font-style:italic;font-size:32px;color:#fff;line-height:1.05;margin-bottom:14px;}
+.press-pub span{font-family:var(--B);font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-left:10px;vertical-align:middle;}
+.press-headline{font-size:14.5px;line-height:1.6;color:rgba(255,255,255,.78);margin-bottom:20px;max-width:470px;}
+.press-cta{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:4px;transition:gap .2s,border-color .2s;}
+.press-feature:hover .press-cta{gap:13px;border-color:#fff;}
+
 /* mission / cta */
 .cta-band{background:var(--navy);color:#fff;padding:110px 60px;text-align:center;}
 .cta-band h2{font-family:var(--D);font-size:clamp(40px,5.5vw,80px);letter-spacing:.02em;line-height:.92;margin-bottom:18px;}
@@ -263,6 +273,12 @@ nav{top:38px;}
         <div class="cred"><div class="cred-v">100K+</div><div class="cred-l">Frames worn worldwide</div></div>
         <div class="cred"><div class="cred-v">3</div><div class="cred-l">Premium collections</div></div>
       </div>
+      <a class="press-feature" href="https://apac.entrepreneur.com/entrepreneurs/when-fit-becomes-the-innovation-how-one-ophthalmologist-is-redefining-eyewear" target="_blank" rel="noopener">
+        <div class="press-eyebrow">As Featured In</div>
+        <div class="press-pub">Entrepreneur<span>Asia Pacific</span></div>
+        <div class="press-headline">"When fit becomes the innovation: how one ophthalmologist is redefining eyewear."</div>
+        <span class="press-cta">Read the feature →</span>
+      </a>
     </div>
   </div>
 </section>
