@@ -234,6 +234,20 @@ body.light .an{color:#a21caf}
 .agt td{padding:10px;border-bottom:1px solid #f0ebf7;vertical-align:top}
 .agt td .v{white-space:pre-wrap}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #f0ebf7}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;font-size:12px;font-weight:800;color:#6b5a86}}
+.p3{display:grid;gap:16px}
+.p3b{border:1.5px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--panel)}
+.p3b label{display:block;font-weight:800;font-size:19px;margin-bottom:10px;letter-spacing:-.01em}
+.p3b label small{display:block;font-size:12px;font-weight:800;color:#a21caf;margin-bottom:2px}
+.p3b textarea{min-height:72px}
+.pri3{margin-top:22px;break-inside:avoid}
+.pri3 h3{margin:0 0 12px;font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--sp)}
+.pri3g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pri3c{border:1.5px solid #ede9fe;border-radius:14px;padding:14px 16px}
+.pri3c small{display:block;font-size:12px;font-weight:800;color:var(--sacc)}
+.pri3c b{display:block;font-size:16px;margin:2px 0 8px;color:var(--sink)}
+.pri3c .v{font-size:15px;white-space:pre-wrap}
+.pri3c .v:empty::before{content:"Not answered yet";color:#a99bbd;font-style:italic}
+@media(max-width:760px){.pri3g{grid-template-columns:minmax(0,1fr)}}
 /* light interior */
 .card .tick{color:#fff}
 .card[disabled] .tick.lk{border:0;color:var(--faint)}
@@ -597,17 +611,13 @@ const STEPS = [
     ${S.pri.includes('own') ? `<div class="sub">${field('What else would you like to build?', 'priOwnTitle', inp('priOwnTitle', 'Write your own'))}${fills('priOwnTitle', PRI_OWN_EX)}</div>` : ''}`;
   } },
 
-  ...[0, 1, 2].map(i => ({ id: 'commit' + i, sec: 'production', roles: ['lo', 'bm'], r: () => {
-    const v = S.pri[i]; if (!v) return ''; const b = 'commit.' + v + '.', P = PROMPTS[v] || PROMPTS.own;
-    return `
-    <p class="kicker">Priority ${i + 1} of 3</p>
-    <h1 class="qh" tabindex="-1">${esc(priTitle(v))}</h1>
-    <div class="fields">
-      <div class="f"><label for="${fid(b + 'action')}">What’s the first thing you’ll do at the start of 2027?</label>${ta(b + 'action', 'One specific action', 2)}${fills(b + 'action', P.a)}</div>
-      <div class="f"><label for="${fid(b + 'helpUs')}">How can we help you achieve this?</label>${ta(b + 'helpUs', 'What would make the biggest difference', 2)}${fills(b + 'helpUs', HELP_US)}</div>
-    </div>
-    <div style="margin-top:14px">${exBtn('ex' + v, priBy(v).ex)}</div>`;
-  } })),
+  { id: 'plan3', sec: 'production', roles: ['lo', 'bm'], r: () => `
+    <p class="kicker">Your plan</p>
+    <h1 class="qh" tabindex="-1">What\u2019s the first thing you\u2019ll do for each priority at the start of 2027?</h1>
+    <p class="help">One action for each. Tap an idea or write your own.</p>
+    <div class="p3">${S.pri.map((v, i) => { const p = 'commit.' + v + '.action', P = PROMPTS[v] || PROMPTS.own; return `<div class="p3b">
+      <label for="${fid(p)}"><small>Priority ${i + 1}</small>${esc(priTitle(v))}</label>${ta(p, 'One specific action', 2)}${fills(p, P.a)}</div>`; }).join('')}</div>` },
+
 
   { id: 'team', sec: 'branch', roles: ['bm'], r: () => `
     <p class="carry">You’ve set a direction for your own business. Now think about what you want to build with your branch.</p>
@@ -760,9 +770,7 @@ function plan() {
       </div>
       ${agentsList().length ? `<div class="agt"><h3>Agents I’m focusing on</h3><div class="scroll"><table class="stack"><thead><tr><th>Agent</th><th>Brokerage</th><th>Goal</th><th>First step</th></tr></thead><tbody>
         ${agentsList().map(({ a, i }) => `<tr><td>${ed('agents.' + i + '.name', 'Agent')}</td><td>${ed('agents.' + i + '.office', 'Brokerage')}</td><td>${esc(a.goal || '')}</td><td>${ed('agents.' + i + '.step', 'First step')}</td></tr>`).join('')}</tbody></table></div></div>` : ''}
-      ${S.pri.map((v, i) => { const b = 'commit.' + v + '.', c = (S.commit || {})[v] || {}; return `<div class="pri-blk"><h3><small>Priority ${i + 1}</small>${esc(priTitle(v))}</h3>
-        <div class="grid2">${item('First thing I’ll do at the start of 2027', b + 'action')}
-        ${item('How you can help me achieve this', b + 'helpUs')}</div></div>`; }).join('')}
+      <div class="pri3"><h3>My three priorities and the first thing I’ll do at the start of 2027</h3><div class="pri3g">${S.pri.map((v, i) => `<div class="pri3c"><small>Priority ${i + 1}</small><b>${esc(priTitle(v))}</b>${ed('commit.' + v + '.action', 'First thing I’ll do')}</div>`).join('')}</div></div>
     </section>
 
     ${bm ? `<section class="sec"><h2>My Branch<span class="pct">About 25% of this plan</span></h2>
@@ -795,7 +803,7 @@ function editList() {
     <div class="jump">${list.map((s, i) => `<button type="button" data-act="jumpto" data-i="${i}">${esc(stepName(s))}<span>${s.sec === 'branch' ? 'My Branch' : 'My Production'}</span></button>`).join('')}</div></div></div>`;
   document.getElementById('eh').focus();
 }
-const stepName = s => ({ about: 'Name, branch and role', toward: 'What I want to build', src: 'Where my business will come from', agents: 'Agents I’m focusing on', conf: 'What I want to feel more confident doing', targets: 'My 2027 targets', income: 'What it would make possible', pri: 'My three priorities', commit0: 'Priority 1: ' + (S.pri[0] ? priTitle(S.pri[0]) : 'priority 1'), commit1: 'Priority 2: ' + (S.pri[1] ? priTitle(S.pri[1]) : 'priority 2'), commit2: 'Priority 3: ' + (S.pri[2] ? priTitle(S.pri[2]) : 'priority 3'), team: 'Who I’ll help', recruit: 'A producer to get to know', proud: 'March 31 branch progress' })[s.id];
+const stepName = s => ({ about: 'Name, branch and role', toward: 'What I want to build', src: 'Where my business will come from', agents: 'Agents I’m focusing on', conf: 'What I want to feel more confident doing', targets: 'My 2027 targets', income: 'What it would make possible', pri: 'My three priorities', plan3: 'My plan for each priority', team: 'Who I’ll help', recruit: 'A producer to get to know', proud: 'March 31 branch progress' })[s.id];
 
 function planText() {
   const L = [], fa = firstAction();
@@ -805,7 +813,7 @@ function planText() {
   if (fa) L.push('First thing I’m doing: ' + fa.c.action);
   L.push('', 'MY PRODUCTION', `Targets: ${num(S.units)} units, ${usd(num(S.avg))} avg loan, ${num(S.bps)} bps`, `Projected volume: ${usd(vol())}`, `Projected income: ${usd(inc())}`);
   if (agentsList().length) { L.push('', 'Agents I’m focusing on:'); agentsList().forEach(({ a }) => L.push(`  ${a.name}${a.office ? ', ' + a.office : ''}${a.goal ? ' | ' + a.goal : ''}${a.step ? ' | First step: ' + a.step : ''}`)); }
-  S.pri.forEach((v, i) => { const c = (S.commit || {})[v] || {}; L.push('', `Priority ${i + 1}: ${priTitle(v)}`, '  First thing at the start of 2027: ' + (c.action || ''), '  How you can help: ' + (c.helpUs || '')); });
+  S.pri.forEach((v, i) => { const c = (S.commit || {})[v] || {}; L.push('', `Priority ${i + 1}: ${priTitle(v)}`, '  First thing at the start of 2027: ' + (c.action || '')); });
   if (isBM()) { const t = S.team || {}, r = S.recruit || {}; L.push('', 'MY BRANCH', `Who I’ll help: ${t.who || ''}. ${t.skill || ''} Together: ${t.together || ''}`, `Producer to get to know: ${r.who || ''}. ${r.why || ''} First step: ${r.step || ''}`, 'March 31: ' + S.proud.map(v => v === 'own' ? S.proudOwn : PROUD.find(p => p.v === v).t).join('; '), 'Help from leadership: ' + (S.leaderHelp || '')); }
   return L.join('\n');
 }
