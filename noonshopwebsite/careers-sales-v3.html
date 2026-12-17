@@ -54,7 +54,7 @@ nav{position:fixed;top:38px;left:0;right:0;z-index:200;display:flex;justify-cont
 /* OPPORTUNITY */
 .opp-head{max-width:620px;margin-bottom:56px;}
 .opp-h{font-family:var(--D);font-size:clamp(36px,5vw,64px);letter-spacing:.02em;line-height:.95;color:var(--ink);}
-.opp-h em{font-family:var(--P);font-style:italic;font-weight:400;color:var(--navy);}
+.opp-h em{display:block;font-family:var(--P);font-style:italic;font-weight:400;color:var(--navy);margin-top:6px;}
 .opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
 .opp-card{border:1px solid var(--line);border-radius:12px;padding:34px 30px;background:var(--white);transition:transform .25s,box-shadow .25s;}
 .opp-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,28,28,.08);}
@@ -199,7 +199,7 @@ body{padding-top:38px;}
 <section class="sec">
   <div class="opp-head rv">
     <div class="tag">The Opportunity</div>
-    <div class="opp-h">A product that <em>sells itself,</em> in a territory that's yours.</div>
+    <div class="opp-h">A product that sells itself,<em>in a territory that's yours.</em></div>
   </div>
   <div class="opp-grid">
     <div class="opp-card rv">

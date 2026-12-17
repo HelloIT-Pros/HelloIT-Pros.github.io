@@ -43,14 +43,14 @@ nav.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(16px);padding
 .btn-ghost:hover{border-color:var(--navy);}
 
 /* HERO */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:84vh;align-items:center;padding-top:38px;}
-.hero-left{padding:80px 60px 80px;}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;min-height:86vh;padding-top:92px;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:40px 60px 72px;}
 .hero-h1{font-family:var(--D);font-size:clamp(44px,6.4vw,90px);line-height:.9;letter-spacing:.02em;color:var(--ink);}
 .hero-h1 em{display:block;font-family:var(--P);font-style:italic;font-weight:400;font-size:clamp(26px,3.6vw,50px);line-height:1.12;color:var(--navy);margin-top:12px;}
 .hero-sub{font-size:16px;line-height:1.85;color:var(--mut);max-width:480px;margin-top:26px;}
 .hero-loc{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--navy);margin-top:22px;display:flex;align-items:center;gap:9px;}
 .hero-loc svg{width:14px;height:14px;stroke:var(--navy);fill:none;stroke-width:1.8;}
-.hero-right{position:relative;height:100%;min-height:420px;background:var(--stone);overflow:hidden;}
+.hero-right{position:relative;min-height:440px;background:var(--stone);overflow:hidden;}
 .hero-right img{width:100%;height:100%;object-fit:cover;object-position:72% 28%;}
 
 /* ROLES */
@@ -123,8 +123,8 @@ body{padding-top:38px;}
 @media (max-width:960px){
   nav{padding:14px 22px;}.nav-links{display:none;}
   .sec{padding:68px 24px;}
-  .hero{grid-template-columns:1fr;}
-  .hero-left{padding:56px 24px 48px;}
+  .hero{grid-template-columns:1fr;padding-top:64px;}
+  .hero-left{padding:48px 24px 44px;}
   .hero-right{min-height:320px;}
   .role{grid-template-columns:1fr;gap:22px;padding:32px 26px;text-align:left;}
   .role-num{font-size:48px;}
@@ -179,7 +179,7 @@ body{padding-top:38px;}
 <section class="sec cool" id="roles">
   <div class="roles-head rv">
     <div class="tag">Open Roles</div>
-    <div class="roles-h">Two ways to <em>grow with us.</em></div>
+    <div class="roles-h">Grow <em>with us.</em></div>
   </div>
 
   <!-- Role 1: Growth Marketer -->
@@ -217,7 +217,6 @@ body{padding-top:38px;}
   <img src="../Noonshop/assets/editorial/editorial-2a.png" alt="Noon Shop eyewear" onerror="this.parentElement.style.background='#202A44'">
   <div class="band-inner">
     <div class="band-q">"Eyewear engineered around fit, built to feel weightless, and backed by a story people trust."</div>
-    <div class="band-by">What you'll help grow</div>
   </div>
 </section>
 
