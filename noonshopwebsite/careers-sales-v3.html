@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B2B Sales Representative | Noon Shop Careers</title>
+<meta name="description" content="Build a protected optical territory for Noon Shop, an ophthalmologist-founded eyewear brand. For reps with medical, ophthalmology, or optical practice experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;--cool:#F4F5F5;--stone:#EDEAE3;--ink:#1C1C1C;--ink2:#2F2F2F;
+  --line:rgba(28,28,28,.12);--mut:rgba(28,28,28,.72);--mut2:rgba(28,28,28,.56);
+  --navy:#202A44;--navy-lt:#3D4F72;--navy-dk:#111828;--mist:#9FB0D0;
+  --D:'Bebas Neue',sans-serif;--B:'Outfit',sans-serif;--P:'Playfair Display',Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--white);color:var(--ink);font-family:var(--B);font-weight:400;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}img{display:block;max-width:100%;}
+
+nav{position:fixed;top:38px;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:16px 60px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line);}
+.nav-logo{display:flex;align-items:center;}
+.nav-logo-img{height:42px;width:auto;display:block;}
+.nav-links{display:flex;gap:36px;align-items:center;}
+.nav-link{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);transition:color .2s;}
+.nav-link:hover,.nav-link.active{color:var(--navy);}
+.nav-cta{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:var(--navy);color:#fff;padding:11px 22px;border-radius:40px;transition:background .2s;}
+.nav-cta:hover{background:var(--navy-lt);}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease;}
+.rv.in{opacity:1;transform:translateY(0);}
+.rv.d1{transition-delay:.1s;}.rv.d2{transition-delay:.2s;}.rv.d3{transition-delay:.3s;}
+
+.sec{padding:100px 60px;}
+.tag{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--navy);margin-bottom:28px;display:flex;align-items:center;gap:14px;}
+.tag::before{content:'';width:30px;height:1px;background:var(--navy);}
+.btn-navy{display:inline-flex;align-items:center;gap:11px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:var(--navy);color:#fff;padding:16px 34px;border-radius:40px;border:none;cursor:pointer;font-family:var(--B);transition:background .2s,transform .2s;}
+.btn-navy:hover{background:var(--navy-lt);transform:translateY(-1px);}
+.btn-light{display:inline-flex;align-items:center;gap:11px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;background:#fff;color:var(--navy);padding:16px 34px;border-radius:40px;}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,24,40,.9) 0%,rgba(17,24,40,.42) 44%,rgba(17,24,40,.1) 74%),linear-gradient(90deg,rgba(17,24,40,.55) 0%,rgba(17,24,40,.1) 52%,transparent 72%);}
+.hero-content{position:relative;z-index:1;padding:0 60px 92px;max-width:860px;}
+.hero-tag{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--mist);margin-bottom:24px;}
+.hero-h1{font-family:var(--D);font-size:clamp(56px,8.5vw,130px);line-height:.86;letter-spacing:.02em;color:#fff;}
+.hero-h1 em{display:block;font-family:var(--P);font-style:italic;font-weight:400;font-size:clamp(34px,5vw,74px);line-height:1.05;color:var(--mist);margin-top:8px;}
+.hero-sub{font-size:16px;line-height:1.8;color:rgba(255,255,255,.82);max-width:500px;margin-top:26px;}
+.hero-ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;}
+
+/* OPPORTUNITY */
+.opp-head{max-width:620px;margin-bottom:56px;}
+.opp-h{font-family:var(--D);font-size:clamp(36px,5vw,64px);letter-spacing:.02em;line-height:.95;color:var(--ink);}
+.opp-h em{font-family:var(--P);font-style:italic;font-weight:400;color:var(--navy);}
+.opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.opp-card{border:1px solid var(--line);border-radius:12px;padding:34px 30px;background:var(--white);transition:transform .25s,box-shadow .25s;}
+.opp-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(28,28,28,.08);}
+.opp-ico{width:30px;height:30px;color:var(--navy);margin-bottom:20px;}
+.opp-ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.opp-t{font-family:var(--D);font-size:24px;letter-spacing:.03em;color:var(--ink);margin-bottom:10px;line-height:1;}
+.opp-b{font-size:14px;line-height:1.7;color:var(--mut);}
+
+/* IMAGE BAND */
+.band{position:relative;min-height:48vh;display:flex;align-items:center;overflow:hidden;}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:0;}
+.band::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,24,40,.8) 0%,rgba(17,24,40,.3) 66%,rgba(17,24,40,.12) 100%);z-index:1;}
+.band-inner{position:relative;z-index:2;padding:0 60px;max-width:660px;}
+.band-q{font-family:var(--P);font-style:italic;font-size:clamp(26px,3.4vw,42px);line-height:1.28;color:#fff;}
+.band-by{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);margin-top:22px;}
+
+/* QUIZ */
+.quiz{background:var(--cool);}
+.quiz-wrap{max-width:780px;}
+.q-step{display:none;animation:qIn .5s cubic-bezier(.25,0,.2,1);}
+.q-step.active{display:block;}
+@keyframes qIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.q-question{font-family:var(--D);font-size:clamp(34px,5vw,60px);letter-spacing:.02em;line-height:.95;color:var(--ink);margin-bottom:12px;}
+.q-hint{font-family:var(--P);font-style:italic;font-size:17px;color:var(--navy);margin-bottom:34px;}
+.q-list{display:flex;flex-direction:column;gap:12px;}
+.q-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+.q-opt{display:flex;align-items:flex-start;gap:14px;border:1px solid var(--line);border-radius:12px;padding:20px 22px;cursor:pointer;background:var(--white);transition:border-color .2s,background .2s,transform .2s;}
+.q-opt:hover{border-color:var(--navy-lt);transform:translateY(-1px);}
+.q-opt.sel{background:var(--navy);border-color:var(--navy);}
+.q-opt.sel .q-opt-main,.q-opt.sel .q-opt-sub{color:#fff;}
+.q-opt.sel .q-opt-sub{color:rgba(255,255,255,.72);}
+.q-opt-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff;transition:background .2s,border-color .2s;}
+.q-opt.sel .q-opt-check{background:var(--mist);border-color:var(--mist);color:var(--navy);}
+.q-opt-main{font-family:var(--D);font-size:22px;letter-spacing:.03em;color:var(--ink);line-height:1;}
+.q-opt-sub{font-size:13px;line-height:1.5;color:var(--mut);margin-top:6px;}
+.q-form{display:flex;flex-direction:column;gap:26px;}
+.q-field label{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut2);margin-bottom:8px;}
+.q-field input{width:100%;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-family:var(--B);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s;}
+.q-field input:focus{border-color:var(--navy);}
+.q-field input::placeholder{color:rgba(28,28,28,.34);}
+.q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:36px;}
+.q-steplabel{font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mut2);}
+.q-back{background:none;border:none;font-family:var(--B);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);cursor:pointer;margin-right:18px;}
+.q-back:hover{color:var(--navy);}
+.q-next{opacity:.4;pointer-events:none;transition:opacity .2s;}
+.q-next.on{opacity:1;pointer-events:auto;}
+.q-progress{height:3px;background:var(--line);border-radius:3px;margin-bottom:44px;overflow:hidden;}
+.q-progress-fill{height:100%;background:var(--navy);width:16%;transition:width .4s ease;}
+
+/* SUCCESS */
+.q-success{display:none;}
+.q-success.show{display:block;animation:qIn .6s ease;}
+.q-success-tag{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--navy);margin-bottom:22px;}
+.q-success-h{font-family:var(--D);font-size:clamp(34px,5vw,60px);letter-spacing:.02em;line-height:.95;color:var(--ink);margin-bottom:16px;}
+.q-success-p{font-size:15px;line-height:1.85;color:var(--mut);max-width:560px;margin-bottom:48px;}
+.path{position:relative;padding-left:34px;margin-bottom:48px;}
+.path::before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line);}
+.path-step{position:relative;margin-bottom:30px;}
+.path-step:last-child{margin-bottom:0;}
+.path-step::before{content:'';position:absolute;left:-34px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--navy);}
+.path-period{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--navy);margin-bottom:6px;}
+.path-t{font-family:var(--D);font-size:22px;letter-spacing:.03em;color:var(--ink);margin-bottom:6px;line-height:1;}
+.path-b{font-size:13.5px;line-height:1.7;color:var(--mut);max-width:560px;}
+.sched{background:var(--navy);border-radius:14px;padding:40px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;}
+.sched-l .sched-eyebrow{font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--mist);margin-bottom:10px;}
+.sched-l h3{font-family:var(--D);font-size:clamp(26px,3vw,40px);letter-spacing:.03em;color:#fff;line-height:1;}
+.sched-l p{font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.7);margin-top:12px;max-width:360px;}
+
+footer{background:var(--ink);color:#fff;padding:56px 60px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-logo-img{height:32px;width:auto;filter:brightness(0) invert(1);opacity:.92;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,.4);}
+.footer-copy a{color:rgba(255,255,255,.6);}
+
+/* ANNOUNCEMENT BAR */
+body{padding-top:38px;}
+.annbar{position:fixed;top:0;left:0;right:0;height:38px;z-index:250;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-size:11px;letter-spacing:.08em;}
+.annbar a{color:var(--mist);font-weight:600;letter-spacing:.12em;}
+
+/* MOBILE MENU */
+.nav-burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;margin-left:14px;}
+.nav-burger span{width:24px;height:2px;background:var(--ink);display:block;}
+.mobile-menu{position:fixed;inset:0;background:var(--navy-dk);z-index:300;flex-direction:column;justify-content:center;padding:48px 32px;transform:translateX(100%);transition:transform .4s cubic-bezier(.4,0,.2,1);display:flex;}
+.mobile-menu .mm-sub{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9FB0D0;margin-bottom:20px;}
+.mobile-menu a{font-family:var(--D);font-size:32px;letter-spacing:.04em;color:#fff;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.1);}
+.mobile-menu.open{transform:translateX(0);}
+.mm-close{position:absolute;top:22px;right:24px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#9FB0D0;background:none;border:none;cursor:pointer;}
+@media(min-width:961px){.mobile-menu{display:none !important;}}
+@media(max-width:960px){.nav-burger{display:flex;}}
+
+@media (max-width:960px){
+  nav{padding:14px 22px;}.nav-links{display:none;}
+  .sec{padding:68px 24px;}
+  .hero-content{padding:0 24px 64px;}
+  .hero-bg::after{background:linear-gradient(0deg,rgba(17,24,40,.86) 0%,rgba(17,24,40,.4) 46%,transparent 78%);}
+  .opp-grid{grid-template-columns:1fr;}
+  .band{min-height:42vh;}.band-inner{padding:0 24px;}
+  .q-tiles{grid-template-columns:1fr;}
+  .sched{flex-direction:column;align-items:flex-start;}
+  footer{padding:40px 24px;flex-direction:column;align-items:flex-start;}
+  .annbar{font-size:10px;}
+}
+</style>
+</head>
+<body>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" onclick="toggleMenu(false)">Close ✕</button>
+  <div class="mm-sub">Noon Shop Careers</div>
+  <a href="careers-v3.html">All Roles</a>
+  <a href="story-v3.html">Our Story</a>
+  <a href="shop-v3.html">Shop</a>
+  <a href="#apply">Start the Conversation</a>
+</div>
+
+<div class="annbar"><span>Noon Shop Careers &nbsp;·&nbsp; <a href="careers-v3.html">View all open roles →</a></span></div>
+<nav id="nav">
+  <a href="index-v3.html" class="nav-logo"><img src="NoonShopLogoEtsy.png" alt="Noon Shop" class="nav-logo-img"></a>
+  <div class="nav-links">
+    <a href="careers-v3.html" class="nav-link">All Roles</a>
+    <a href="story-v3.html" class="nav-link">Our Story</a>
+    <a href="shop-v3.html" class="nav-link">Shop</a>
+  </div>
+  <a href="#apply" class="nav-cta">Start the Conversation</a>
+  <button class="nav-burger" onclick="toggleMenu(true)" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="../Noonshop/assets/editorial/editorial-2a.png" alt="Noon Shop" onerror="this.parentElement.style.background='#111828'">
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">B2B Sales · Optical &amp; Medical</div>
+    <h1 class="hero-h1">Own your<em>territory.</em></h1>
+    <p class="hero-sub">Introduce an ophthalmologist-founded eyewear brand to optical and ophthalmology practices in your region, and build a book of business that becomes genuinely yours.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn-light">Start the Conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<section class="sec">
+  <div class="opp-head rv">
+    <div class="tag">The Opportunity</div>
+    <div class="opp-h">A product that <em>sells itself,</em> in a territory that's yours.</div>
+  </div>
+  <div class="opp-grid">
+    <div class="opp-card rv">
+      <div class="opp-ico"><svg viewBox="0 0 24 24"><path d="M12 2l2.5 5.5L20 8l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+      <div class="opp-t">A Protected Territory</div>
+      <div class="opp-b">Your region, your relationships. You introduce Noon Shop to optical practices and build a network of accounts that grows and compounds over time.</div>
+    </div>
+    <div class="opp-card rv d1">
+      <div class="opp-ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+      <div class="opp-t">Clinical Credibility</div>
+      <div class="opp-b">Founded by Anna Park, MD, featured in Entrepreneur, and engineered around fit. A story optometrists and ophthalmologists take seriously.</div>
+    </div>
+    <div class="opp-card rv d2">
+      <div class="opp-ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg></div>
+      <div class="opp-t">Uncapped Earnings</div>
+      <div class="opp-b">Real autonomy and real upside. The more practices you open and grow, the more your territory, and your income, builds, with your CRM keeping you organized.</div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE BAND -->
+<section class="band">
+  <img src="../Noonshop/assets/brand/editorial/ed-terrace-banner.jpg" alt="Noon Shop eyewear" onerror="this.parentElement.style.background='#202A44'">
+  <div class="band-inner">
+    <div class="band-q">"You're not pushing a product. You're introducing something practices and their patients genuinely want."</div>
+    <div class="band-by">Why this role is different</div>
+  </div>
+</section>
+
+<!-- APPLY / QUIZ -->
+<section class="sec quiz" id="apply">
+  <div class="quiz-wrap">
+    <div class="tag rv">Let's Learn About You</div>
+    <div class="q-progress rv d1"><div class="q-progress-fill" id="qFill"></div></div>
+    <div id="quizStage" class="rv d1"></div>
+
+    <!-- SUCCESS -->
+    <div class="q-success" id="qSuccess">
+      <div class="q-success-tag">Thanks, we've got your answers</div>
+      <h2 class="q-success-h">You sound like someone<br>who could thrive here.</h2>
+      <p class="q-success-p">Here's what building a Noon Shop territory tends to look like. When you're ready, send your details over and we'll set up a short call, no pressure, just a conversation.</p>
+      <div class="path">
+        <div class="path-step"><div class="path-period">Month 1–2</div><div class="path-t">Build Your Territory</div><div class="path-b">You introduce Noon Shop to optical practices in your region, share the brand story, and start early relationships, with your CRM keeping you organized.</div></div>
+        <div class="path-step"><div class="path-period">Month 3–6</div><div class="path-t">Early Accounts Grow</div><div class="path-b">Practices place initial orders. You host trunk shows and support early adopters, and as patients respond, many accounts expand.</div></div>
+        <div class="path-step"><div class="path-period">Month 6–12</div><div class="path-t">Momentum Builds</div><div class="path-b">Repeat orders, growing placement, and new introductions through referrals, while your CRM handles follow-ups automatically.</div></div>
+        <div class="path-step"><div class="path-period">Long Term</div><div class="path-t">Your Territory Becomes an Asset</div><div class="path-b">You manage a network of practices that trust you, expanding accounts and hosting regional events.</div></div>
+      </div>
+      <div class="sched">
+        <div class="sched-l">
+          <div class="sched-eyebrow">Ready to talk?</div>
+          <h3>Schedule a call.</h3>
+          <p>Spend 20 minutes with our team to see if it's the right fit. We'll reply to set up a time.</p>
+        </div>
+        <a href="#" class="btn-light" id="scheduleBtn">Schedule a Call →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index-v3.html" class="nav-logo"><img src="NoonShopLogoEtsy.png" alt="Noon Shop" class="footer-logo-img"></a>
+  <div class="footer-copy"><a href="careers-v3.html">All Roles</a> · © 2026 Noon Shop · Founded by Anna Park, MD · Ophthalmologist</div>
+</footer>
+
+<script>
+/* ===== Inquiries are sent to this address. TODO: replace with the real careers inbox. ===== */
+const CAREERS_EMAIL = 'careers@noonshop.com';
+
+function toggleMenu(o){var m=document.getElementById('mobileMenu');if(m){m.classList.toggle('open',o);document.body.style.overflow=o?'hidden':'';}}
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');obs.unobserve(e.target);}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>obs.observe(el));
+
+/* ===== Question flow ===== */
+const QUESTIONS=[
+  {label:'Experience', q:'Where are you in<br>your sales career?', hint:'Pick the one that fits.', type:'list', options:[
+    {v:'Rookie (under 2 yrs)', main:'Rookie', sub:'Under 2 years, hungry to prove myself'},
+    {v:'Rising rep (2–5 yrs)', main:'Rising Rep', sub:'2 to 5 years, building momentum'},
+    {v:'Industry veteran (5–10 yrs)', main:'Industry Veteran', sub:'5 to 10 years, experienced and confident'},
+    {v:'Seasoned pro (10+ yrs)', main:'Seasoned Pro', sub:'10+ years, relationships and reputation'},
+    {v:'Optical / medical insider', main:'Optical / Medical Insider', sub:'I\'ve sold into optical, ophthalmology, or medical practices'},
+  ]},
+  {label:'Style', q:'Which sounds<br>most like you?', hint:'Choose the one that resonates.', type:'tiles', options:[
+    {v:'Relationship builder', main:'Relationship Builder', sub:'I grow strong, long-term accounts'},
+    {v:'Territory hunter', main:'Territory Hunter', sub:'I love opening new accounts and markets'},
+    {v:'Industry connector', main:'Industry Connector', sub:'I build networks and introductions'},
+    {v:'Entrepreneurial seller', main:'Entrepreneurial Seller', sub:'I want the freedom to build something'},
+  ]},
+  {label:'Drive', q:'What part of selling<br>energizes you most?', hint:'Pick one.', type:'tiles', options:[
+    {v:'Long-term relationships', main:'Relationships', sub:'Building deep trust with clients'},
+    {v:'Opening new accounts', main:'New Accounts', sub:'New markets, new ground'},
+    {v:'Educating customers', main:'Educating', sub:'Products that genuinely help people'},
+    {v:'In-person events', main:'In-Person', sub:'Trunk shows, demos, face-to-face'},
+    {v:'Growing a territory', main:'Growth', sub:'Watching a territory expand over time'},
+    {v:'Hitting the number', main:'The Number', sub:'Clear targets and closing'},
+  ]},
+  {label:'Earnings', q:'What income are<br>you building toward?', hint:'Be honest, there are no wrong answers.', type:'list', options:[
+    {v:'$100K+', main:'$100K+'},
+    {v:'$150K+', main:'$150K+'},
+    {v:'$200K+', main:'$200K+'},
+    {v:'$300K+', main:'$300K+'},
+    {v:'Unlimited', main:'Unlimited', sub:'I want to build something significant'},
+  ]},
+  {label:'Motivation', q:'What would excite<br>you most here?', hint:'What drives you at work.', type:'tiles', options:[
+    {v:'A product I believe in', main:'A Product I Believe In', sub:'Something I can stand behind'},
+    {v:'My own territory', main:'My Own Territory', sub:'Something that becomes mine'},
+    {v:'Being early', main:'Being Early', sub:'In before everyone else sees it'},
+    {v:'Full autonomy', main:'Full Autonomy', sub:'My pace, my approach, my schedule'},
+  ]},
+  {label:'Contact', q:'Where are you, and<br>how can we reach you?', hint:'This is the start of a conversation, not an application.', type:'form', fields:[
+    {id:'fname', label:'Your Name', ph:'First and last name', type:'text'},
+    {id:'femail', label:'Email Address', ph:'you@email.com', type:'email'},
+    {id:'fmarket', label:'City / Market', ph:'City, state or ZIP', type:'text'},
+  ]},
+];
+
+const answers={};
+let step=0;
+const stage=document.getElementById('quizStage');
+const fill=document.getElementById('qFill');
+
+function render(){
+  const Q=QUESTIONS[step];
+  fill.style.width=((step+1)/QUESTIONS.length*100)+'%';
+  let body='';
+  if(Q.type==='form'){
+    body='<div class="q-form">'+Q.fields.map(f=>`<div class="q-field"><label>${f.label}</label><input type="${f.type}" id="${f.id}" placeholder="${f.ph}" value="${answers[f.id]||''}"></div>`).join('')+'</div>';
+  } else {
+    const cls=Q.type==='tiles'?'q-tiles':'q-list';
+    body=`<div class="${cls}">`+Q.options.map(o=>`<div class="q-opt${answers[Q.label]===o.v?' sel':''}" data-v="${o.v}"><div class="q-opt-check">✓</div><div><div class="q-opt-main">${o.main}</div>${o.sub?`<div class="q-opt-sub">${o.sub}</div>`:''}</div></div>`).join('')+`</div>`;
+  }
+  const last=step===QUESTIONS.length-1;
+  stage.innerHTML=`
+    <h2 class="q-question">${Q.q}</h2>
+    <div class="q-hint">${Q.hint}</div>
+    ${body}
+    <div class="q-nav">
+      <div>${step>0?'<button class="q-back" onclick="goBack()">← Back</button>':''}<span class="q-steplabel">Step ${step+1} of ${QUESTIONS.length}</span></div>
+      <button class="btn-navy q-next" id="qNext" onclick="next()">${last?'See the Path →':'Continue →'}</button>
+    </div>`;
+  // wire options
+  stage.querySelectorAll('.q-opt').forEach(el=>el.addEventListener('click',()=>{
+    stage.querySelectorAll('.q-opt').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel'); answers[Q.label]=el.dataset.v; refreshNext();
+  }));
+  stage.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{answers[inp.id]=inp.value.trim();refreshNext();}));
+  refreshNext();
+}
+function refreshNext(){
+  const Q=QUESTIONS[step]; const btn=document.getElementById('qNext'); let ok=false;
+  if(Q.type==='form'){ ok=(answers.fname&&answers.femail&&/^\S+@\S+\.\S+$/.test(answers.femail)); }
+  else { ok=!!answers[Q.label]; }
+  btn.classList.toggle('on',ok);
+}
+function next(){
+  if(step<QUESTIONS.length-1){step++;render();window.scrollTo({top:document.getElementById('apply').offsetTop-70,behavior:'smooth'});}
+  else{finish();}
+}
+function goBack(){ if(step>0){step--;render();} }
+function finish(){
+  stage.style.display='none';
+  document.querySelector('.q-progress').style.display='none';
+  document.querySelector('.quiz .tag').textContent='Thanks '+(answers.fname?answers.fname.split(' ')[0]:'')+'!';
+  const succ=document.getElementById('qSuccess'); succ.classList.add('show');
+  // build the inquiry email
+  const lines=[
+    'New B2B Sales inquiry from the Noon Shop careers page.','',
+    'Name: '+(answers.fname||''),
+    'Email: '+(answers.femail||''),
+    'City / Market: '+(answers.fmarket||''),'',
+    'Experience: '+(answers.Experience||''),
+    'Selling style: '+(answers.Style||''),
+    'Energized by: '+(answers.Drive||''),
+    'Income target: '+(answers.Earnings||''),
+    'Most excited by: '+(answers.Motivation||''),'',
+    'Sent from noonshop.com/careers · B2B Sales Representative'
+  ];
+  const subject='B2B Sales inquiry — '+(answers.fname||'New candidate');
+  const href='mailto:'+CAREERS_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
+  document.getElementById('scheduleBtn').setAttribute('href',href);
+  window.scrollTo({top:document.getElementById('apply').offsetTop-70,behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
